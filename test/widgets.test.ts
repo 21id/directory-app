@@ -23,6 +23,10 @@ let states: string[] = [];
 let opened = 0;
 let stop: (() => void) | undefined;
 const pause = (ms = 20) => new Promise((resolve) => setTimeout(resolve, ms));
+/** A message on a port arrives in its own time: wait for it, not for a guessed while. */
+const until = async (done: () => unknown) => {
+  while (!done()) await pause(1);
+};
 const say = (data: unknown, over: object = {}) => g.window.dispatchEvent(Object.assign(new Event("message"), { data, source: frame.contentWindow, origin: "null", ...over }));
 
 function start(over: Partial<WidgetCard> = {}, wait = 10_000) {
@@ -78,7 +82,7 @@ test("a widget gets its demo data over a private port, and nothing about the stu
   expect(sent).toHaveLength(1);
   expect(sent[0]!.data).toEqual({ type: "21id:widget-port" });
   const { heard } = hear();
-  await pause();
+  await until(() => heard.length >= 2);
   expect(heard[0]).toEqual({ type: "21id:widget-init", size: "small", theme: "light", lang: "ru", demo: true });
   expect(heard[1]).toEqual({ type: "21id:widget-data", data: { free: 4 }, at: expect.any(String) });
   expect(heard).toHaveLength(2);
@@ -90,7 +94,7 @@ test("size and theme changes reach the widget; a widget without data gets none",
   say({ type: "21id:widget-ready" });
   const { heard } = hear();
   running.update({ size: "wide", theme: "light", lang: "ru" });
-  await pause();
+  await until(() => heard.length >= 2);
   expect(heard.map((m) => [m.type, m.size, m.theme])).toEqual([
     ["21id:widget-init", "wide", "dark"],
     ["21id:widget-init", "wide", "light"],
@@ -127,10 +131,10 @@ test("a widget may ask to open its app; refresh requests go nowhere", async () =
   start();
   say({ type: "21id:widget-ready" });
   const { port, heard } = hear();
-  await pause();
+  await until(() => heard.length >= 2);
   port.postMessage({ type: "21id:widget-refresh" });
   port.postMessage({ type: "21id:widget-open", path: "//evil.example" });
-  await pause();
+  await until(() => opened);
   expect(opened).toBe(1);
   expect(heard).toHaveLength(2);
 });

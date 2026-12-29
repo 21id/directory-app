@@ -23,11 +23,19 @@ let api: { apps: number | "down"; widgets: number; token: number };
 let page: ReturnType<typeof openPage>;
 let boot = 0;
 
-const settle = () => Bun.sleep(5);
+let pending = 0;
+/** Waits until no request is open and the page had its turns to ask for the next one. */
+const settle = async () => {
+  for (let quiet = 0; quiet < 3; quiet = pending ? 0 : quiet + 1) await Bun.sleep(1);
+};
+/** For what arrives on its own time: a message on a port, a digest before the page leaves. */
+const until = async (done: () => unknown) => {
+  while (!done()) await Bun.sleep(1);
+};
 async function open(options: Options = {}, over: Partial<typeof api> = {}, apps = APPS, before?: (opened: typeof page) => void) {
   page = openPage(options);
   api = { apps: 200, widgets: 200, token: 200, ...over };
-  globalThis.fetch = (async (input: string | URL | Request) => {
+  const answer = async (input: string | URL | Request) => {
     const url = String(input);
     if (url.includes("/api/public/apps")) {
       if (api.apps === "down") throw new Error("offline");
@@ -36,6 +44,15 @@ async function open(options: Options = {}, over: Partial<typeof api> = {}, apps 
     if (url.includes("/api/public/widgets")) return Response.json({ items: [widget, orphan] }, { status: api.widgets });
     const claims = Buffer.from(JSON.stringify({ given_name: "Anna" })).toString("base64url");
     return Response.json({ access_token: "secret-access", id_token: `x.${claims}.x` }, { status: api.token });
+  };
+  globalThis.fetch = (async (input: string | URL | Request) => {
+    pending++;
+    try {
+      if (process.env.SLOW) await Bun.sleep(Number(process.env.SLOW));
+      return await answer(input);
+    } finally {
+      pending--;
+    }
   }) as typeof fetch;
   before?.(page);
   // A new module instance is a new visit of the page.
@@ -166,7 +183,7 @@ test("widgets run sandboxed, open their app only after a click in the frame, and
   frame.focus();
   page.navigator.userActivation.isActive = true;
   port!.postMessage({ type: "21id:widget-open" });
-  await settle();
+  await until(() => opened);
   expect(opened).toBe(1);
 
   const [small, wide] = page.byId("widgets").querySelector(".segmented")!.querySelectorAll("button");
@@ -235,7 +252,7 @@ test("sign-in without a connection keeps the list and offers to try again", asyn
   expect(page.byId("notices").textContent).toContain("Try again");
   page.navigator.onLine = true;
   page.buttons("Try again")[0]!.click();
-  await settle();
+  await until(() => page.location.left);
   const left = new URL(page.location.left);
   expect([left.origin, left.searchParams.get("client_id"), left.searchParams.get("redirect_uri")]).toEqual(["https://issuer.test", "app-directory", "https://21app.uz/"]);
   // Back from the sign-in page with the browser's button: the button works again.
