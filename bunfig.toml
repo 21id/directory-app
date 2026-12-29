@@ -6,3 +6,5 @@ coveragePathIgnorePatterns = ["../serverless/**"]
 # @21id/* comes from ../serverless only: without it, fail instead of downloading anything.
 [install]
 auto = "disable"
+# Wait a week before resolving a newly published version.
+minimumReleaseAge = 604800
