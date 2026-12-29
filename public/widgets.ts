@@ -77,7 +77,6 @@ export function preview(frame: HTMLIFrameElement, widget: WidgetCard, view: View
       if (data?.type === "21id:widget-open") on.open();
     };
     // "*" is needed: the frame has no origin to name.
-    // nosemgrep: javascript.browser.security.wildcard-postmessage-configuration.wildcard-postmessage-configuration
     frame.contentWindow!.postMessage({ type: "21id:widget-port" }, "*", [channel.port2]);
     init();
     on.ready();
