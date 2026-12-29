@@ -1,0 +1,13 @@
+{
+  "name": "21id-directory-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun test/preview.ts",
+    "build": "bun ../serverless/packages/cli/src/bin.ts build",
+    "test": "bun test test",
+    "brand": "node public/brand/check-brand.mjs public",
+    "typecheck": "bun ../serverless/node_modules/typescript/bin/tsc -p tsconfig.json"
+  },
+  "packageManager": "bun@1.5.0"
+}
