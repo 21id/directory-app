@@ -1,0 +1,144 @@
+/* 21ID brand: colours, fonts and radii come from brand/tokens.css. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scrollbar-gutter: stable; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--id21-bg); color: var(--id21-text); font: 15px/1.5 var(--id21-font-ui); }
+#top, main, #foot { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+main { flex: 1; padding-bottom: 56px; }
+a { color: var(--id21-accent-text); text-underline-offset: 3px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; overflow-wrap: anywhere; }
+h2 { font-size: 18px; line-height: 1.3; }
+small { font-size: 13px; color: var(--id21-muted); }
+ul { list-style: none; margin: 0; padding: 0; }
+.icon { flex: none; }
+.narrow { display: none; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+button, input, select { font: inherit; color: inherit; }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--id21-line); border-radius: var(--id21-radius-control); background: var(--id21-surface); font-weight: 600; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--id21-action); }
+button:active:not(:disabled) { transform: scale(0.97); }
+button:disabled { opacity: 0.5; cursor: default; }
+.primary { background: var(--id21-action); border-color: var(--id21-action); color: var(--id21-action-ink); font-weight: 700; }
+.primary:hover:not(:disabled) { background: var(--id21-action-hover); border-color: var(--id21-action-hover); }
+.ghost { background: transparent; border-color: transparent; }
+.small { min-height: 32px; padding: 2px 12px; font-size: 13px; }
+.iconbutton { width: 40px; padding: 0; flex: none; }
+.iconbutton.small { width: 32px; }
+:focus-visible { outline: 2px solid var(--id21-action); outline-offset: 2px; }
+
+/* Header */
+#top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; }
+.home { display: flex; align-items: center; gap: 10px; padding: 8px 0; color: inherit; text-decoration: none; font-weight: 800; font-size: 18px; border-radius: 4px; }
+.home img { display: block; height: 24px; width: auto; }
+.prefs { display: flex; align-items: center; gap: 8px; min-width: 0; }
+/* The real select lies over its own label, so the closed state can be short. */
+.lang { position: relative; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--id21-line); border-radius: var(--id21-radius-control); background: var(--id21-surface); font-weight: 600; white-space: nowrap; }
+.lang:hover { border-color: var(--id21-action); }
+.lang:focus-within { outline: 2px solid var(--id21-action); outline-offset: 2px; }
+.lang select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.lang option { color: var(--id21-text); background: var(--id21-surface); }
+.who { display: flex; min-width: 0; padding-left: 8px; font-weight: 700; }
+.name { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.notice { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 8px 8px 8px 16px; min-height: 48px; border: 1px solid var(--id21-accent-line); border-radius: var(--id21-radius-card); background: var(--id21-accent-soft); font-weight: 600; }
+.notice > span { flex: 1; }
+.notice.warn { border-color: var(--id21-warn-line); background: var(--id21-warn-bg); color: var(--id21-warn); }
+
+/* Page */
+.lead { display: grid; gap: 10px; padding: 28px 0 24px; }
+.lead p { max-width: 68ch; color: var(--id21-muted); }
+#tools { display: flex; gap: 12px; }
+.searchbox { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 1px solid var(--id21-line); border-radius: var(--id21-radius-control); background: var(--id21-field); color: var(--id21-muted); }
+.searchbox:focus-within { border-color: var(--id21-action); box-shadow: 0 0 0 3px var(--id21-accent-soft); }
+.searchbox input { flex: 1; min-width: 0; align-self: stretch; border: 0; padding: 0; background: none; color: var(--id21-text); font-size: 16px; outline: 0; }
+.searchbox input::placeholder { color: var(--id21-muted); opacity: 1; }
+.segmented { display: flex; gap: 2px; padding: 4px; border-radius: var(--id21-radius-control); background: var(--id21-raised); }
+.segmented button { min-height: 40px; border-color: transparent; background: none; white-space: nowrap; }
+.segmented button[aria-pressed="true"] { border-color: var(--id21-line); background: var(--id21-surface); color: var(--id21-accent-text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.15); }
+#count { margin: 20px 0 10px; min-height: 20px; color: var(--id21-muted); font-size: 13px; line-height: 20px; }
+
+/* Apps */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 12px; }
+.grid > li { display: grid; min-width: 0; }
+/* Positioned, so the text for screen readers scrolls with its card and never widens the page. */
+.card, .chipcard { position: relative; }
+.card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 18px; border: 1px solid var(--id21-line); border-radius: var(--id21-radius-card); background: var(--id21-surface); color: inherit; text-decoration: none; }
+.card:hover, .chipcard:hover { border-color: var(--id21-action); }
+.cardhead { display: flex; align-items: center; gap: 14px; }
+.title { display: grid; gap: 2px; min-width: 0; }
+.title strong { font-size: 17px; font-weight: 700; line-height: 1.25; }
+.title strong { overflow-wrap: anywhere; }
+.about, .chipcard strong { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.title small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.about { -webkit-line-clamp: 3; color: var(--id21-muted); font-size: 14px; }
+.cardfoot { display: flex; align-items: center; gap: 8px; min-height: 37px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--id21-line); }
+.cardfoot > .icon { margin-left: auto; color: var(--id21-muted); }
+.card:hover .cardfoot > .icon { color: var(--id21-action); }
+.glyph { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--id21-radius-card); background: var(--id21-accent-soft); color: var(--id21-accent-text); font-size: 20px; font-weight: 800; object-fit: cover; }
+.promise { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--id21-muted); }
+.promise.direct { color: var(--id21-accent-text); }
+.chip { padding: 1px 8px; border: 1px solid var(--id21-line); border-radius: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+
+.sectionhead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 28px 0 10px; }
+.sectionhead button { margin-left: auto; }
+.row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 8px; }
+.chipcard { display: flex; align-items: center; gap: 12px; height: 100%; padding: 10px 12px; border: 1px solid var(--id21-line); border-radius: var(--id21-radius-card); background: var(--id21-surface); color: inherit; text-decoration: none; }
+.chipcard .glyph { width: 36px; height: 36px; border-radius: var(--id21-radius-control); font-size: 16px; }
+.chipcard strong { font-size: 14px; -webkit-line-clamp: 1; }
+
+/* Widgets: about the cell of the 21ID main screen. */
+#widgets { margin-top: 40px; }
+#widgets > p { margin: 4px 0 14px; color: var(--id21-muted); }
+#widgets > .inline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#widgets .grid { align-items: start; }
+.grid > .widget { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid var(--id21-line); border-radius: var(--id21-radius-card); background: var(--id21-surface); }
+.widgethead { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+h3 { margin: 0; font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
+.widget > p { font-size: 14px; color: var(--id21-muted); overflow-wrap: anywhere; }
+.stagebox { display: grid; place-items: center; }
+.stage { width: 100%; max-width: 332px; aspect-ratio: 2 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; overflow: hidden; border: 1px solid var(--id21-line); border-radius: var(--id21-radius-panel); background: var(--id21-bg); text-align: center; font-size: 13px; }
+.stage[data-size="small"] { width: 160px; aspect-ratio: 1; }
+.stage[data-size="large"] { aspect-ratio: 1; }
+.stage iframe { width: 100%; height: 100%; border: 0; opacity: 0; }
+.stage[data-ready] iframe { opacity: 1; }
+.widget .segmented button { flex: 1; min-height: 36px; padding-inline: 8px; font-size: 13px; }
+.widgetapp { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-top: 12px; border-top: 1px solid var(--id21-line); color: inherit; text-decoration: none; }
+.widgetapp strong { min-width: 0; overflow-wrap: anywhere; }
+.widgetapp:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+.skeleton { height: 188px; border-radius: var(--id21-radius-card); background: var(--id21-raised); }
+.empty { display: grid; justify-items: center; gap: 8px; padding: 56px 16px; text-align: center; }
+.empty > .icon { color: var(--id21-muted); }
+.empty p { max-width: 44ch; margin-bottom: 8px; color: var(--id21-muted); }
+#foot { padding-block: 20px calc(20px + env(safe-area-inset-bottom)); font-size: 14px; }
+
+@media (max-width: 640px) {
+  #top, main, #foot { padding-inline: 14px; }
+  #top { min-height: 60px; }
+  .wide { display: none; }
+  .narrow { display: inline; }
+  button, .lang { min-height: 44px; }
+  .iconbutton { width: 44px; }
+  .small, .iconbutton.small { min-height: 40px; }
+  .iconbutton.small { width: 40px; }
+  .lang { padding-inline: 10px; }
+  .name { max-width: 100%; }
+  h1 { font-size: 28px; }
+  .lead { padding: 14px 0 18px; }
+  #tools { flex-direction: column; gap: 8px; }
+  .segmented button { flex: 1; }
+  .card { padding: 16px; }
+  .skeleton { height: 170px; }
+  /* Recent apps stay one swipe tall, so the list below keeps its place. */
+  .row { display: flex; overflow-x: auto; margin-inline: -14px; padding: 2px 14px; scroll-snap-type: x proximity; scroll-padding-inline: 14px; scrollbar-width: none; }
+  .row li { flex: 0 0 240px; scroll-snap-align: start; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button, .lang, .card, .chipcard, .cardfoot > .icon { transition: border-color var(--id21-fast), transform var(--id21-base) var(--id21-ease); }
+  .card:hover { transform: translateY(-2px); }
+  .notice { animation: rise var(--id21-base) var(--id21-ease); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }

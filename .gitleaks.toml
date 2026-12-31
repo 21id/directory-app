@@ -1,0 +1,6 @@
+# 2026-12-29: brand/hashes.json holds SHA-256 checksums of public brand files, not keys.
+[extend]
+useDefault = true
+
+[[allowlists]]
+paths = ['''public/brand/hashes\.json$''']

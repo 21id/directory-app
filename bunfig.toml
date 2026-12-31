@@ -1,0 +1,10 @@
+[test]
+coverageThreshold = { lines = 0.9, functions = 0.9 }
+# serverless measures its own files; CI checks it out next to this repository.
+coveragePathIgnorePatterns = ["../serverless/**"]
+
+# @21id/* comes from ../serverless only: without it, fail instead of downloading anything.
+[install]
+auto = "disable"
+# Wait a week before resolving a newly published version.
+minimumReleaseAge = 604800
