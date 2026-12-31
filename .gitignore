@@ -3,3 +3,4 @@ node_modules/
 .21id/
 .env
 .DS_Store
+.codegraph/
